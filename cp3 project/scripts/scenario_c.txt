@@ -1,0 +1,7 @@
+# Official Scenario C — MASS_CANCEL across all runways for start in [14:00, 15:00)
+# Always starts from a fresh LOAD of the official CSV.
+LOAD data/airport_flights.csv
+STATS
+MASS_CANCEL "2026-11-27 14:00" "2026-11-27 15:00"
+STATS
+ANALYZE

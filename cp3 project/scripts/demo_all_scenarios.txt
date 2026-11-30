@@ -1,0 +1,23 @@
+# Reproducible demonstration of ALL 3 official scenarios — each from a FRESH LOAD!
+# (Per Section 3C: never chain scenarios when producing official scenario results.)
+
+# === SCENARIO A ===
+LOAD data/airport_flights.csv
+RUNWAY_CLOSURE R1 "2026-11-27 09:00" "2026-11-27 11:00"
+STATS
+
+# === SCENARIO B (Fresh LOAD resets all state) ===
+LOAD data/airport_flights.csv
+EMERGENCY_INSERT EM90001 EM JFK BOS R1 "2026-11-27 09:00" "2026-11-27 09:05" 1 ACCEPT
+STATS
+
+# === SCENARIO C (Fresh LOAD resets all state) ===
+LOAD data/airport_flights.csv
+MASS_CANCEL "2026-11-27 14:00" "2026-11-27 15:00"
+STATS
+
+# === SORTING & ANALYTICS (Fresh LOAD) ===
+LOAD data/airport_flights.csv
+SORT_PRIORITY SHOW 10
+SORT_ID SHOW 10
+ANALYZE

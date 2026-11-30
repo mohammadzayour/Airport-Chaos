@@ -1,0 +1,10 @@
+# Interview TRACE Demo — exposes hash probes, BST paths/neighbors, and sorting passes!
+LOAD data/airport_flights.csv
+TRACE ON
+FIND B610505
+FIND NOT_A_REAL_ID
+CHECK_CONFLICT R1 "2026-11-27 09:00" "2026-11-27 09:05"
+CHECK_CONFLICT R1 "2026-11-27 09:04" "2026-11-27 09:06"
+SORT_PRIORITY SHOW 5
+SORT_ID SHOW 5
+TRACE OFF
